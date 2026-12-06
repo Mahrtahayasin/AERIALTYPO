@@ -69,7 +69,7 @@ jm.frustumCulled=em.frustumCulled=false;scene.add(jm,em);const JA=jm.instanceMat
 function setM(A,i,x,y,z,a,s,sx){const c=Math.cos(a),n=Math.sin(a),o=i*16;A[o]=c*s*sx;A[o+1]=0;A[o+2]=-n*s*sx;A[o+3]=0;A[o+4]=0;A[o+5]=s;A[o+6]=0;A[o+7]=0;A[o+8]=n*s;A[o+9]=0;A[o+10]=c*s;A[o+11]=0;A[o+12]=x;A[o+13]=y;A[o+14]=z;A[o+15]=1}
 // ---------- state
 const X=new Float32Array(NJ),Z=new Float32Array(NJ),VX=new Float32Array(NJ),VZ=new Float32Array(NJ),HD=new Float32Array(NJ),RL=new Float32Array(NJ),PH=new Float32Array(NJ),PX=new Float32Array(NJ),PZ=new Float32Array(NJ),OX=new Float32Array(NJ),OZ=new Float32Array(NJ),ST=new Uint8Array(NJ),SL=new Int16Array(NJ),OWN=new Array(NJ).fill(null);
-const free=[],CW=20,GW=16,GH=24;let vhw=100,vhh=60,Hc=250,Lx=-140,Rx=140,Wv=280;
+const free=[],CW=16,GW=16,GH=24;let vhw=100,vhh=60,Hc=250,Lx=-140,Rx=140,Wv=280;
 const tmpc=new THREE.Color();for(let j=0;j<NJ;j++){PH[j]=R(0,TAU);free.push(j);const v=R(.85,1.1);tmpc.setRGB(v,v,v*R(.97,1.03));jm.setColorAt(j,tmpc)}
 function poolPos(j){PX[j]=vhw+8+R(0,45);PZ[j]=R(-vhh,vhh)}
 function layout(){const vis=cl(Math.floor(innerWidth/130),5,14),asp=innerWidth/innerHeight,tf=Math.tan(17.5*Math.PI/180);Wv=vis*CW;Hc=Math.max(Wv/2/(tf*asp),23/tf);vhh=Hc*tf;vhw=vhh*asp;Lx=-Wv/2+CW*.15;Rx=Wv/2-CW*.15;
@@ -121,9 +121,9 @@ $('b1').onclick=e=>{e.target.blur();paused=!paused;e.target.textContent=paused?'
 $('b2').onclick=e=>{e.target.blur();muted=!muted;e.target.textContent='SOUND: '+(muted?'OFF':'ON');if(master)master.gain.value=muted?0:.5};$('b3').onclick=e=>{e.target.blur();text=''};
 addEventListener('resize',layout);
 // ---------- update
-let t=0,W=55,Ws=55,camx=0,camz=0;
+let t=0,W=30,Ws=30,camx=0,camz=0;
 function update(dt){t+=dt;const now=performance.now()/1e3,typ=now-lastKey<1.2,combat=hold||tab;
-Ws=55+(typ?30:0)+(combat?25:0);W+=(Ws-W)*(1-Math.exp(-1.5*dt));
+Ws=30+(typ?30:0)+(combat?25:0);W+=(Ws-W)*(1-Math.exp(-1.5*dt));
 for(const l of L)l.t.offset.y+=W*dt/l.tile*(l===topL?1.6:1);
 // text layout
 const tgt=Math.min(0,(Rx-Lx)-text.length*CW);offS+=(tgt-offS)*(1-Math.exp(-7*dt));
@@ -140,12 +140,12 @@ const ds=Math.min(mv,d*k),f=d>1e-4?ds/d:0;VX[j]+=(dx*f-VX[j])*ka;VZ[j]+=(dz*f-VZ
 const sp=Math.hypot(VX[j],VZ[j]),at=sp>5?Math.atan2(-VX[j],-VZ[j]):0,df=wrap(at-HD[j]);HD[j]+=df*ah;RL[j]+=(cl(df*.8,-1,1)-RL[j])*ah;
 if(s==1)formed++;else if(s==3&&(Math.abs(X[j])>vhw+6||Math.abs(Z[j])>vhh+6)){ST[j]=0;poolPos(j);X[j]=PX[j];Z[j]=PZ[j];VX[j]=VZ[j]=0;free.push(j)}
 if(sp>28&&Math.random()<.05)smoke.emit(X[j]-Math.sin(HD[j])*-.5,0,Z[j]+Math.cos(HD[j])*.5,0,0,1.2,.7,2.2,1,1,1,.35);
-setM(JA,j,X[j],0,Z[j],HD[j],.9,1-.45*Math.abs(RL[j]))}
+setM(JA,j,X[j],0,Z[j],HD[j],1.5,1-.45*Math.abs(RL[j]))}
 // spawn
 if(combat){spawnT-=dt;if(spawnT<=0&&enemies.length<5){spawnEnemy(ptr.x,ptr.z);spawnT=.55}}
 // enemies
 for(const e of enemies){e.t+=dt;const out=Math.abs(e.x)>vhw*.85||Math.abs(e.z)>vhh*.8,tr=out?wrap(Math.atan2(-e.x,-e.z)+Math.PI-e.hd)*2:Math.sin(t*.8+e.ph)*1.4;e.hd+=cl(tr,-1.8,1.8)*dt;
-const sp=15;e.vx=-Math.sin(e.hd)*sp;e.vz=-Math.cos(e.hd)*sp;e.x+=e.vx*dt;e.z+=e.vz*dt;setM(EA,e.k,e.x,1.5,e.z,e.hd,3.4,1-.35*Math.abs(Math.sin(t*.8+e.ph)));
+const sp=15;e.vx=-Math.sin(e.hd)*sp;e.vz=-Math.cos(e.hd)*sp;e.x+=e.vx*dt;e.z+=e.vz*dt;setM(EA,e.k,e.x,1.5,e.z,e.hd,1.5,1-.35*Math.abs(Math.sin(t*.8+e.ph)));
 if(Math.random()<.6)fire.emit(e.x-e.vx*.12,1,e.z-e.vz*.12,0,0,.25,1.4,.4,1,.3,.2,.9);if(e.hp<70&&Math.random()<.5)smoke.emit(e.x,1,e.z,0,0,1.4,1.2,5,.1,.1,.1,.7)}
 for(const e of enemies)if(!e.h&&!e.pend){assign(e)}
 // hunters
@@ -154,7 +154,7 @@ const dx=e.x-X[j],dz=e.z-Z[j],d=Math.hypot(dx,dz),tl=d/110,ax=e.x+e.vx*tl-X[j],a
 HD[j]+=cl(df,-4.2*dt,4.2*dt);const tsp=d<14?50:95;h.sp+=(tsp-h.sp)*(1-Math.exp(-2.5*dt));VX[j]=-Math.sin(HD[j])*h.sp;VZ[j]=-Math.cos(HD[j])*h.sp;X[j]+=VX[j]*dt;Z[j]+=VZ[j]*dt;RL[j]+=(cl(df*1.2,-1,1)-RL[j])*ah;
 h.ft-=dt;if(d<60&&Math.abs(df)<.14&&h.ft<=0){h.ft=.05;fireGun(j)}h.lock+=dt;if(h.msl&&d<95&&d>20&&h.lock>.8&&Math.abs(df)<.6)launch(h);
 fire.emit(X[j]+Math.sin(HD[j])*.55,.2,Z[j]+Math.cos(HD[j])*.55,0,0,.12,1.2,.3,1,.6,.25,.8);smoke.emit(X[j]+Math.sin(HD[j])*.5,.2,Z[j]+Math.cos(HD[j])*.5,0,0,1.4,.8,2.6,1,1,1,.4);
-setM(JA,j,X[j],.3,Z[j],HD[j],1.15,1-.5*Math.abs(RL[j]))}
+setM(JA,j,X[j],.3,Z[j],HD[j],1.6,1-.5*Math.abs(RL[j]))}
 // bullets
 for(const b of bullets){if(b.l<=0)continue;b.l-=dt;b.m.position.x+=b.vx*dt;b.m.position.z+=b.vz*dt;if(b.l<=0){b.m.visible=false;continue}
 for(const e of enemies)if((b.m.position.x-e.x)**2+(b.m.position.z-e.z)**2<5.5){b.l=0;b.m.visible=false;e.hp-=9;fire.emit(e.x,2,e.z,R(-12,12),R(-12,12),.25,1.2,2.8,1,.8,.4,1);if(e.hp<=0)killEnemy(e);break}}
