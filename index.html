@@ -79,7 +79,7 @@ let initDone=false;layout();for(let j=0;j<NJ;j++){poolPos(j);X[j]=PX[j];Z[j]=PZ[
 const gcv=document.createElement('canvas');gcv.width=GW*4;gcv.height=GH*4;const gx=gcv.getContext('2d',{willReadFrequently:true}),gcache={};
 function glyph(ch){if(gcache[ch])return gcache[ch];gx.clearRect(0,0,gcv.width,gcv.height);gx.save();gx.font='900 80px "Arial Black","Helvetica Neue",Arial,sans-serif';gx.textAlign='center';gx.textBaseline='alphabetic';
 const w=gx.measureText(ch).width,s=Math.min(1,58/Math.max(w,1));gx.translate(32,76);gx.scale(s,1);gx.fillStyle='#fff';gx.fillText(ch,0,0);gx.restore();
-const d=gx.getImageData(0,0,gcv.width,gcv.height).data,px=[],pz=[];for(let r=0;r<GH;r++)for(let c=0;c<GW;c++){if(d[((r*4+2)*gcv.width+c*4+2)*4+3]>110){px.push(c-GW/2+.5);pz.push(r-GH/2+.5)}}
+const d=gx.getImageData(0,0,gcv.width,gcv.height).data,px=[],pz=[];for(let r=0;r<GH;r++)for(let c=0;c<GW;c++){if(d[((r*4+2)*gcv.width+c*4+2)*4+3]>110){px.push9(c-GW/2+.5)*{s.toFixed(1.5)});pz.push((r-GH/2+.5)*{s.toFixed(1.5)}}
 return gcache[ch]={px:Float32Array.from(px),pz:Float32Array.from(pz)}}
 let text='SQUADRON',offS=0;const chars=new Map();
 function createChar(i,ch,cx){const g=glyph(ch),c={i,ch,cx,cz:0,px:g.px,pz:g.pz,jets:[]},left=cx<-vhw*.3;
